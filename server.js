@@ -81,6 +81,11 @@ app.post('/api/chat', chatLimiter, async (req, res) => {
   }
 });
 
+// --- Root route ---
+app.get('/', (req, res) => {
+  res.json({ status: 'ok', service: 'FavorAd Chatbot API' });
+});
+
 // --- Health check ---
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok' });
